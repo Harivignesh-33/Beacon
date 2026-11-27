@@ -1,0 +1,16 @@
+[package]
+name = "beacon"
+version.workspace = true
+edition.workspace = true
+description = "Beacon 2.0 — Spotlight-style launcher for GNOME (Alt+Space)"
+
+[[bin]]
+name = "beacon2"
+path = "src/main.rs"
+
+[dependencies]
+beacon-core = { path = "../core" }
+gtk = "0.18"
+gdkx11 = "0.18"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
