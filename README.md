@@ -12,3 +12,6 @@ sudo apt install libgtk-3-dev
 ./install.sh
 beacon2 --show
 ```
+
+## License
+MIT — see [LICENSE](LICENSE).
