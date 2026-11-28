@@ -17,6 +17,10 @@ Apps, files, settings, a calculator and system commands, all from one search bar
 
 ---
 
+**[Download Beacon v2.0.0 for Linux (amd64 .deb)](https://github.com/Harivignesh-33/Beacon/releases/download/v2.0.0/beacon2_2.0.0_amd64.deb)** · [View releases](https://github.com/Harivignesh-33/Beacon/releases)
+
+> ⭐ If Beacon makes your day a little easier, give the repo a star on GitHub.
+
 ## ✨ Features
 
 - **⚡ Instant.** Results in well under a millisecond. The file index is memory-mapped, so it's ready the moment Beacon starts.
@@ -57,7 +61,18 @@ Apps, files, settings, a calculator and system commands, all from one search bar
 | <kbd>Ctrl</kbd> + <kbd>K</kbd> | All actions for the selected result |
 | <kbd>Esc</kbd> | Close |
 
-## 🚀 Build and install
+## 🚀 Install
+
+### Install the Debian package
+
+Download [`beacon2_2.0.0_amd64.deb`](https://github.com/Harivignesh-33/Beacon/releases/download/v2.0.0/beacon2_2.0.0_amd64.deb), then run these commands from the download folder.
+
+```sh
+sudo apt install ./beacon2_2.0.0_amd64.deb
+beacon2 --show
+```
+
+### Build from source
 
 ```sh
 sudo apt install libgtk-3-dev          # plus Rust from https://rustup.rs
