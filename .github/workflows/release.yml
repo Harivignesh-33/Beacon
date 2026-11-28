@@ -3,16 +3,27 @@ name: Debian release
 on:
   push:
     tags:
-      - 'v[0-9]*'
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to build
+        required: true
+        type: string
 
 permissions:
   contents: read
+
+env:
+  RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
 
 jobs:
   package:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ env.RELEASE_TAG }}
       - name: Install build dependencies
         run: |
           sudo apt-get update
@@ -26,7 +37,7 @@ jobs:
         run: |
           version=$(cargo +stable metadata --locked --no-deps --format-version 1 |
             jq -er '.packages[] | select(.name == "beacon") | .version')
-          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+          if [[ "$RELEASE_TAG" != "v$version" ]]; then
             echo "Release tag must match Cargo version v$version" >&2
             exit 1
           fi
@@ -103,6 +114,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/*.deb \
+          gh release create "$RELEASE_TAG" dist/*.deb \
             --repo "$GITHUB_REPOSITORY" --verify-tag \
-            --title "Beacon ${GITHUB_REF_NAME#v}" --generate-notes
+            --title "Beacon ${RELEASE_TAG#v}" --generate-notes
